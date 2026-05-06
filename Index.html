@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBP - Fine Payment Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+
+        .sbp-green {
+            background-color: #006a4e;
+        }
+
+        .text-sbp-green {
+            color: #006a4e;
+        }
+
+        .glass-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            transition: all 0.3s ease;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+            transform: translateY(-2px);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-slide-up {
+            animation: slideUp 0.4s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header Section -->
+    <header class="sbp-green text-white shadow-lg">
+        <div class="max-w-5xl mx-auto px-6 py-4 flex items-center space-x-4">
+            <div class="bg-white p-1 rounded-full shadow-md flex items-center justify-center overflow-hidden w-16 h-16 min-w-[64px]">
+                <img src="1000141935.png" 
+                     alt="SBP Logo" 
+                     class="w-14 h-14 object-contain"
+                     onerror="this.parentElement.innerHTML='<div class=\'text-sbp-green font-bold text-xl\'>SBP</div>'">
+            </div>
+            <div>
+                <h1 class="text-xl md:text-2xl font-extrabold uppercase tracking-tight leading-none">State Bank of Pakistan</h1>
+                <p class="text-xs md:text-sm font-medium text-green-100 opacity-90 mt-1 uppercase tracking-widest text-wrap">E-Payment Verification Portal</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-2xl mx-auto w-full py-8 px-4">
+        
+        <div id="mainFormArea" class="animate-slide-up">
+            
+            <!-- Step 1: Payment Details -->
+            <div class="mb-6 bg-white rounded-2xl shadow-sm border border-orange-200 overflow-hidden">
+                <div class="bg-orange-500 px-4 py-2 flex items-center space-x-2">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <h3 class="text-white font-bold text-sm uppercase tracking-wider">Step 1: Payment Instructions</h3>
+                </div>
+                <div class="p-5">
+                    <p class="text-sm text-gray-600 mb-4 font-medium">Please pay the fine to the following official account before submitting the form:</p>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-gray-50 p-3 rounded-lg border border-gray-100">
+                            <span class="block text-[10px] font-bold text-gray-400 uppercase">Account Type</span>
+                            <span class="text-lg font-bold text-gray-800">JazzCash</span>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded-lg border border-gray-100">
+                            <span class="block text-[10px] font-bold text-gray-400 uppercase">Account Title</span>
+                            <span class="text-lg font-bold text-gray-800">SBP IMRAN</span>
+                        </div>
+                        <div class="col-span-2 bg-green-50 p-4 rounded-lg border border-green-200 flex justify-between items-center">
+                            <div>
+                                <span class="block text-[10px] font-bold text-green-600 uppercase">Account Number</span>
+                                <span class="text-2xl font-black text-gray-900 tracking-wider">0321 3976332</span>
+                            </div>
+                            <button onclick="copyNumber()" class="bg-white px-3 py-1 rounded border border-green-200 text-xs font-bold text-green-700 hover:bg-green-100 transition">Copy</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Form Details -->
+            <div class="glass-card rounded-2xl shadow-xl overflow-hidden border-t-4 border-green-700">
+                <div class="p-4 bg-gray-50 border-b border-gray-200 flex items-center space-x-2">
+                    <div class="bg-green-700 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold">2</div>
+                    <h3 class="font-bold text-gray-700 uppercase tracking-wide text-sm">Step 2: Submit Verification</h3>
+                </div>
+                
+                <div class="p-6 md:p-8">
+                    <!-- Fine Summary -->
+                    <div class="bg-green-50 border border-green-100 rounded-xl p-4 mb-8 flex justify-between items-center">
+                        <div>
+                            <span class="block text-[10px] font-bold text-green-700 uppercase tracking-widest">Fine Type</span>
+                            <span class="text-lg font-bold text-gray-800">Damaging Pak Currency</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="block text-[10px] font-bold text-green-700 uppercase tracking-widest">Amount</span>
+                            <span class="text-2xl font-black text-sbp-green">375 PKR</span>
+                        </div>
+                    </div>
+
+                    <form id="sbpForm" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Payer Full Name</label>
+                            <input type="text" id="payerName" required 
+                                   class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-600 focus:border-transparent outline-none transition"
+                                   placeholder="Enter name as per CNIC">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Transaction ID (TID)</label>
+                            <input type="text" id="transactionId" required 
+                                   class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-600 focus:border-transparent outline-none transition font-mono uppercase"
+                                   placeholder="Enter JazzCash Transaction ID">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Upload Screenshot</label>
+                            <div class="relative group">
+                                <input type="file" id="fileUpload" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
+                                <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center group-hover:border-green-500 transition-colors bg-gray-50">
+                                    <svg class="mx-auto h-8 w-8 text-gray-400 group-hover:text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                                    </svg>
+                                    <p class="mt-2 text-sm text-gray-600" id="fileLabel">Click to select receipt screenshot</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" 
+                                class="w-full sbp-green text-white font-bold py-4 rounded-xl shadow-lg hover:bg-green-800 transition transform active:scale-95">
+                            Verify Details & Proceed
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- WhatsApp Action Step -->
+        <div id="actionStep" class="hidden animate-slide-up">
+            <div class="glass-card rounded-2xl shadow-2xl p-8 md:p-12 text-center border-b-8 border-green-500">
+                <div class="mb-6 flex justify-center">
+                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center overflow-hidden">
+                        <img src="1000141935.png" alt="SBP" class="w-12 h-12 object-contain grayscale opacity-60">
+                    </div>
+                </div>
+                <h2 class="text-3xl font-extrabold text-gray-900 mb-2">Ready to Submit</h2>
+                <p class="text-gray-600 mb-8 max-w-sm mx-auto">Click below to open WhatsApp and send your verification details to the official channel.</p>
+                
+                <button id="finalWhatsAppBtn" 
+                   class="btn-whatsapp inline-flex items-center justify-center space-x-3 text-white font-bold py-5 px-10 rounded-2xl shadow-2xl w-full text-lg cursor-pointer">
+                    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.94 3.675 1.439 5.662 1.439h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                    <span>Confirm & Send to WhatsApp</span>
+                </button>
+                
+                <button onclick="window.location.reload()" class="mt-8 text-sm font-semibold text-gray-400 hover:text-green-700 transition">
+                    ← Edit Details
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gray-100 py-6 border-t border-gray-200 mt-auto">
+        <div class="text-center text-gray-500 text-xs">
+            <p>© 2024 State Bank of Pakistan. Currency Protection Unit.</p>
+        </div>
+    </footer>
+
+    <script>
+        const sbpForm = document.getElementById('sbpForm');
+        const fileInput = document.getElementById('fileUpload');
+        const fileLabel = document.getElementById('fileLabel');
+        const whatsappBtn = document.getElementById('finalWhatsAppBtn');
+
+        function copyNumber() {
+            const num = "03213976332";
+            const el = document.createElement('textarea');
+            el.value = num;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            alert("Account number copied: " + num);
+        }
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                fileLabel.innerText = "✓ Screenshot Loaded: " + e.target.files[0].name;
+                fileLabel.parentElement.classList.add('border-green-500', 'bg-green-50');
+            }
+        });
+
+        sbpForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('payerName').value;
+            const txn = document.getElementById('transactionId').value;
+            const phoneNumber = "923131285510";
+
+            // Structured message for WhatsApp
+            const messageText = `🏛️ *STATE BANK OF PAKISTAN*\n` +
+                                `*OFFICIAL FINE VERIFICATION*\n\n` +
+                                `👤 *Payer Name:* ${name}\n` +
+                                `📑 *Fine Type:* Damaging Pak Currency\n` +
+                                `💰 *Fine Amount:* 375 PKR\n` +
+                                `🆔 *Transaction ID:* ${txn}\n\n` +
+                                `✅ *Paid to Account:* 03213976332 (SBP IMRAN)\n\n` +
+                                `_Please attach your receipt screenshot to this chat for confirmation._`;
+
+            // Function to handle redirection
+            const sendWhatsApp = () => {
+                const encodedMessage = encodeURIComponent(messageText);
+                const url = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodedMessage}`;
+                window.open(url, '_blank');
+            };
+
+            // Set the listener
+            whatsappBtn.onclick = sendWhatsApp;
+
+            // Transition UI
+            document.getElementById('mainFormArea').classList.add('hidden');
+            document.getElementById('actionStep').classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
+
+```
